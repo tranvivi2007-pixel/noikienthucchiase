@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nơi Trao Đổi Kiến Thức</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Poppins",sans-serif;
+      background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+      color:#fff;
+      min-height:100vh;
+      text-align:center;
+      padding-bottom:40px;
+    }
+    header{padding:36px 20px 12px}
+    h1{
+      font-size:28px;
+      text-transform:uppercase;
+      background:linear-gradient(90deg,#00f5d4,#00bbf9,#ff006e,#fb5607);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:grad 6s linear infinite;
+    }
+    @keyframes grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+    nav{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      background:rgba(255,255,255,0.05);
+      padding:12px;
+      border-radius:12px;
+      width:fit-content;
+      margin:10px auto 26px;
+    }
+    nav button{
+      padding:10px 16px;
+      border-radius:10px;
+      border:none;
+      background:linear-gradient(45deg,#ff006e,#00f5d4);
+      color:#fff;font-weight:700;cursor:pointer;
+      transition:transform .18s ease,box-shadow .18s;
+    }
+    nav button:hover{transform:scale(1.06);box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+    .section{display:none;padding:18px 16px; animation:fadeIn .28s ease;}
+    .section.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:18px;
+      max-width:980px;margin:20px auto;
+    }
+    .card{
+      background:linear-gradient(135deg,#ff6a00,#ee0979);
+      padding:22px;border-radius:16px;font-weight:700;cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);transition:transform .18s;
+    }
+    .card:hover{transform:translateY(-6px)}
+    .back-btn{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(45deg,#00c6ff,#0072ff);color:#fff;cursor:pointer}
+    /* Exercise */
+    .exercise-form{max-width:820px;margin:12px auto 6px;text-align:left}
+    .exercise-form textarea{width:100%;min-height:110px;padding:12px;border-radius:10px;border:none;resize:vertical;font-size:15px}
+    .exercise-form input[type=file]{margin-top:8px}
+    .exercise-form .send-btn{margin-top:8px;padding:10px 16px;border-radius:10px;border:none;background:linear-gradient(45deg,#06beb6,#48b1bf);color:white;font-weight:700;cursor:pointer}
+    .ex-list{max-width:900px;margin:14px auto;text-align:left}
+    .exercise{
+      background:rgba(255,255,255,0.06);
+      padding:14px;border-radius:12px;margin-bottom:14px;position:relative;
+      box-shadow:0 6px 14px rgba(0,0,0,0.25)
+    }
+    .exercise h4{margin-bottom:8px}
+    .exercise img{max-width:100%;border-radius:8px;margin-top:8px}
+    .note-box textarea{width:100%;min-height:60px;padding:10px;border-radius:8px;border:none;margin-top:10px}
+    .note-box .note-btn{margin-top:8px;padding:8px 12px;border-radius:8px;border:none;background:#ff6a00;color:#fff;font-weight:700;cursor:pointer}
+    .notes{margin-top:10px;color:#ddd}
+    .notes p{background:rgba(0,0,0,0.2);padding:8px;border-radius:8px;position:relative;margin-bottom:8px}
+    .notes .rm-note{position:absolute;right:8px;top:6px;background:crimson;border:none;color:#fff;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:12px}
+    .del-btn{position:absolute;right:12px;top:10px;background:crimson;border:none;color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer}
+    /* Chat */
+    .chat-container{width:420px;height:520px;background:#161616;border-radius:14px;margin:10px auto;padding:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.45)}
+    .chat-header{background:linear-gradient(90deg,#00f5d4,#00bbf9,#ff006e);padding:12px;color:#000;font-weight:800;text-align:center}
+    .chat-messages{flex:1;padding:12px;overflow:auto;background:#0d0d0d}
+    .message{background:#222;padding:10px;border-radius:10px;margin-bottom:10px;color:#fff;position:relative}
+    .message img{max-width:100%;border-radius:8px;margin-top:8px}
+    .chat-input{display:flex;padding:10px;background:#111;align-items:center}
+    .chat-input input[type=text]{flex:1;padding:10px;border-radius:10px;border:none;margin-right:8px}
+    .chat-input input[type=file]{display:none}
+    .chat-input .file-label{background:#333;color:#fff;padding:10px;border-radius:8px;margin-right:8px;cursor:pointer}
+    .chat-input .send{padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(45deg,#ff006e,#00f5d4);color:#fff;cursor:pointer}
+    .chat-del{margin-top:8px;padding:6px 8px;border:none;border-radius:8px;background:crimson;color:#fff;cursor:pointer}
+    /* responsive */
+    @media (max-width:640px){
+      .chat-container{width:95%;height:420px}
+      nav{flex-wrap:wrap}
+      .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+    }
+  </style>
+</head>
+<body>
+  <header><h1>NƠI TRAO ĐỔI KIẾN THỨC CỦA BẠN</h1></header>
+
+  <nav>
+    <button onclick="showSection('home')">🏠 Trang chính</button>
+    <button onclick="showSection('kienthuc')">📘 Chia sẻ kiến thức</button>
+    <button onclick="showSection('thaoluan')">👥 Thảo luận nhóm</button>
+    <button onclick="showSection('baihoc')">📖 Bài học trực tuyến</button>
+    <button onclick="showSection('chat')">💬 Chat</button>
+  </nav>
+
+  <!-- Home -->
+  <div id="home" class="section active">
+    <p style="max-width:900px;margin:0 auto 6px">Chào mừng! Chọn mục để bắt đầu trải nghiệm học tập siêu hiện đại 🚀</p>
+  </div>
+
+  <!-- Knowledge share -->
+  <div id="kienthuc" class="section">
+    <h2>📘 Chia sẻ kiến thức</h2>
+    <p>Trang dành cho việc đăng tải và chia sẻ tài liệu học tập.</p>
+  </div>
+
+  <!-- Thaoluan -->
+  <div id="thaoluan" class="section">
+    <h2>👥 Thảo luận nhóm</h2>
+    <div id="thaoluanMenu" class="grid">
+      <div class="card" onclick="openSub('cohoc')">⚙ Cơ học</div>
+      <div class="card" onclick="openSub('toan')">➕ Toán</div>
+      <div class="card" onclick="openSub('toanvl')">📐 Toán cho Vật lí</div>
+      <div class="card" onclick="openSub('tienganh')">🇬🇧 Tiếng Anh</div>
+      <div class="card" onclick="openSub('tinhoc')">💻 Tin học</div>
+    </div>
+
+    <!-- sub pages are rendered dynamically -->
+    <div id="cohoc" class="section sub"></div>
+    <div id="toan" class="section sub"></div>
+    <div id="toanvl" class="section sub"></div>
+    <div id="tienganh" class="section sub"></div>
+    <div id="tinhoc" class="section sub"></div>
+  </div>
+
+  <!-- Bai hoc -->
+  <div id="baihoc" class="section">
+    <h2>📖 Bài học trực tuyến</h2>
+    <p>Nơi truy cập video, tài liệu và bài học online.</p>
+  </div>
+
+  <!-- Chat -->
+  <div id="chat" class="section">
+    <div class="chat-container">
+      <div class="chat-header">💬 Chat Trực Tuyến</div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input">
+        <input id="messageInput" type="text" placeholder="Nhập tin nhắn...">
+        <input id="imageInput" type="file" accept="image/*">
+        <label for="imageInput" class="file-label">📷</label>
+        <button class="send" onclick="sendMessage()">Gửi</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------- Navigation ---------- */
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el){ el.classList.add('active'); }
+  if(id==='thaoluan') backToMenu();
+  if(id==='chat') loadChat();
+}
+
+/* ---------- Thảo luận / Subjects rendering ---------- */
+const subjects = ['cohoc','toan','toanvl','tienganh','tinhoc'];
+
+function openSub(sub){
+  // hide menu grid and all sub sections, then show requested sub
+  document.getElementById('thaoluanMenu').style.display = 'none';
+  subjects.forEach(s => { const el=document.getElementById(s); if(el) el.classList.remove('active'); });
+  renderSubjectPage(sub);
+}
+
+function backToMenu(){
+  subjects.forEach(s => { const el=document.getElementById(s); if(el){ el.classList.remove('active'); el.innerHTML=''; }});
+  document.getElementById('thaoluanMenu').style.display = 'grid';
+}
+
+/* render page for a subject (form + list) */
+function renderSubjectPage(subject){
+  const c = document.getElementById(subject);
+  c.classList.add('active');
+  c.innerHTML = `
+    <h2>${titleFromKey(subject)}</h2>
+    <div class="exercise-form">
+      <textarea placeholder="Nhập bài tập..." data-sub="${subject}"></textarea><br>
+      <input type="file" accept="image/*" data-sub="${subject}"><br>
+      <button class="send-btn" onclick="submitExercise(event,'${subject}')">Gửi bài tập</button>
+      <div style="font-size:13px;color:#ddd;margin-top:6px">Bạn có thể dán (Ctrl+V) ảnh khi đang focus vào ô nhập.</div>
+    </div>
+    <div class="ex-list" id="exercises-${subject}"></div>
+    <div style="text-align:center"><button class="back-btn" onclick="backToMenu()">⬅ Quay lại</button></div>
+  `;
+  // attach paste handler to the textarea so pasted images are captured
+  const ta = c.querySelector('textarea');
+  ta.addEventListener('paste', handlePasteImage);
+  loadExercises(subject);
+}
+
+function titleFromKey(k){
+  switch(k){
+    case 'cohoc': return '⚙ Cơ học';
+    case 'toan': return '➕ Toán';
+    case 'toanvl': return '📐 Toán cho Vật lí';
+    case 'tienganh': return '🇬🇧 Tiếng Anh';
+    case 'tinhoc': return '💻 Tin học';
+    default: return k;
+  }
+}
+
+/* ---------- Exercises (LocalStorage per subject) ---------- */
+function submitExercise(ev, subject){
+  ev && ev.preventDefault && ev.preventDefault();
+  const section = document.getElementById(subject);
+  if(!section) return;
+  const textarea = section.querySelector('textarea');
+  const fileInput = section.querySelector('input[type=file]');
+  const text = textarea.value.trim();
+
+  // allow adding even if only image present
+  const file = fileInput.files && fileInput.files[0];
+
+  // check if textarea has stored pasted image data URL saved on element
+  const pastedImg = textarea._pastedImageData || null;
+
+  if(!text && !file && !pastedImg) return;
+
+  if(file){
+    const reader = new FileReader();
+    reader.onload = e => saveExercise(subject, text, e.target.result);
+    reader.readAsDataURL(file);
+  } else if(pastedImg){
+    saveExercise(subject, text, pastedImg);
+    textarea._pastedImageData = null; // clear
+  } else {
+    saveExercise(subject, text, null);
+  }
+
+  textarea.value = '';
+  if(fileInput) fileInput.value = '';
+}
+
+/* Save to localStorage under key "exercises" as object { cohoc: [...], toan: [...], ... } */
+function saveExercise(subject, text, img){
+  const all = JSON.parse(localStorage.getItem('exercises')||'{}');
+  if(!all[subject]) all[subject]=[];
+  all[subject].push({ text:text||'', img:img||null, notes:[] , created:Date.now() });
+  localStorage.setItem('exercises', JSON.stringify(all));
+  loadExercises(subject);
+}
+
+/* Load and render */
+function loadExercises(subject){
+  const all = JSON.parse(localStorage.getItem('exercises')||'{}');
+  const list = document.getElementById('exercises-'+subject);
+  if(!list) return;
+  list.innerHTML = '';
+  const items = all[subject] || [];
+  items.forEach((ex, idx) => {
+    const exDiv = document.createElement('div');
+    exDiv.className = 'exercise';
+    const title = document.createElement('h4');
+    title.textContent = '📌 Bài tập mới:';
+    exDiv.appendChild(title);
+    if(ex.text){
+      const p = document.createElement('p'); p.textContent = ex.text; exDiv.appendChild(p);
+    } else {
+      const p = document.createElement('p'); p.textContent = '(Không có nội dung)'; exDiv.appendChild(p);
+    }
+    if(ex.img){
+      const img = document.createElement('img'); img.src = ex.img; exDiv.appendChild(img);
+    }
+
+    // notes area
+    const noteBox = document.createElement('div'); noteBox.className='note-box';
+    const noteTa = document.createElement('textarea'); noteTa.placeholder='Ghi chú...';
+    const noteBtn = document.createElement('button'); noteBtn.className='note-btn'; noteBtn.textContent='Lưu ghi chú';
+    noteBtn.onclick = () => {
+      if(!noteTa.value.trim()) return;
+      const all2 = JSON.parse(localStorage.getItem('exercises')||'{}');
+      all2[subject][idx].notes.push(noteTa.value.trim());
+      localStorage.setItem('exercises', JSON.stringify(all2));
+      loadExercises(subject);
+    };
+    noteBox.appendChild(noteTa); noteBox.appendChild(noteBtn);
+    exDiv.appendChild(noteBox);
+
+    // render notes
+    const notesWrap = document.createElement('div'); notesWrap.className='notes';
+    (ex.notes||[]).forEach((n, nIdx) => {
+      const p = document.createElement('p'); p.textContent='💡 '+n;
+      const rm = document.createElement('button'); rm.className='rm-note'; rm.textContent='x';
+      rm.onclick = () => {
+        const all3 = JSON.parse(localStorage.getItem('exercises')||'{}');
+        all3[subject][idx].notes.splice(nIdx,1);
+        localStorage.setItem('exercises', JSON.stringify(all3));
+        loadExercises(subject);
+      };
+      p.appendChild(rm); notesWrap.appendChild(p);
+    });
+    exDiv.appendChild(notesWrap);
+
+    // delete button
+    const del = document.createElement('button'); del.className='del-btn'; del.textContent='Xóa bài tập';
+    del.onclick = () => {
+      const all4 = JSON.parse(localStorage.getItem('exercises')||'{}');
+      all4[subject].splice(idx,1);
+      localStorage.setItem('exercises', JSON.stringify(all4));
+      loadExercises(subject);
+    };
+    exDiv.appendChild(del);
+
+    list.appendChild(exDiv);
+  });
+}
+
+/* Paste image from clipboard into textarea: store dataURL on textarea._pastedImageData */
+function handlePasteImage(e){
+  const items = (e.clipboardData && e.clipboardData.items) || [];
+  for(let i=0;i<items.length;i++){
+    const it = items[i];
+    if(it.type.indexOf('image')!==-1){
+      const file = it.getAsFile();
+      const reader = new FileReader();
+      reader.onload = ev => {
+        // store on textarea for submission
+        e.target._pastedImageData = ev.target.result;
+        // show a small preview inside the form so user knows
+        const preview = document.createElement('div');
+        preview.style.marginTop='8px';
+        preview.innerHTML = '<em style="color:#ddd;font-size:13px">Ảnh đã dán (sẽ gửi cùng bài)</em><br>';
+        const img = document.createElement('img'); img.src = ev.target.result; img.style.maxWidth='220px'; img.style.borderRadius='8px'; img.style.marginTop='6px';
+        preview.appendChild(img);
+        // remove existing preview if any
+        const parent = e.target.parentElement;
+        const old = parent.querySelector('.__paste_preview');
+        if(old) old.remove();
+        preview.className='__paste_preview';
+        parent.appendChild(preview);
+      };
+      reader.readAsDataURL(file);
+      e.preventDefault();
+      return;
+    }
+  }
+}
+
+/* ---------- Chat (localStorage chatData) ---------- */
+const chatMessagesEl = document.getElementById('chatMessages');
+const messageInput = document.getElementById('messageInput');
+const imageInput = document.getElementById('imageInput');
+
+function loadChat(){
+  const data = JSON.parse(localStorage.getItem('chatData')||'[]');
+  chatMessagesEl.innerHTML = '';
+  data.forEach((m,i)=> renderChatMessage(m,i));
+  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+}
+
+function renderChatMessage(msg, index){
+  const wrap = document.createElement('div'); wrap.className='message';
+  if(msg.text){
+    const p = document.createElement('p'); p.textContent = msg.text; wrap.appendChild(p);
+  }
+  if(msg.img){
+    const im = document.createElement('img'); im.src = msg.img; wrap.appendChild(im);
+  }
+  const del = document.createElement('button'); del.className='chat-del'; del.textContent='Xóa';
+  del.onclick = () => {
+    const data = JSON.parse(localStorage.getItem('chatData')||'[]');
+    data.splice(index,1);
+    localStorage.setItem('chatData', JSON.stringify(data));
+    loadChat();
+  };
+  wrap.appendChild(del);
+  chatMessagesEl.appendChild(wrap);
+}
+
+function sendMessage(){
+  const text = messageInput.value.trim();
+  const file = imageInput.files[0];
+  if(!text && !file) return;
+  if(file){
+    const reader = new FileReader();
+    reader.onload = e => saveChatMessage(text, e.target.result);
+    reader.readAsDataURL(file);
+    imageInput.value = '';
+  } else {
+    saveChatMessage(text, null);
+  }
+  messageInput.value = '';
+}
+
+function saveChatMessage(text, img){
+  const data = JSON.parse(localStorage.getItem('chatData')||'[]');
+  data.push({ text:text||'', img:img||null, created:Date.now() });
+  localStorage.setItem('chatData', JSON.stringify(data));
+  loadChat();
+}
+
+/* allow Enter to send in chat */
+messageInput.addEventListener('keypress', e => { if(e.key==='Enter'){ e.preventDefault(); sendMessage(); } });
+
+/* Initialize: render nothing until interacted, but load chat + exercises on page load */
+window.addEventListener('DOMContentLoaded', () => {
+  // ensure subjects have initial containers
+  subjects.forEach(s=>{
+    const existing = localStorage.getItem('exercises');
+    // no initialization required; render functions handle missing data
+  });
+  // load chat data
+  loadChat();
+  // also render exercises for all subjects so if user goes in they'll see them quickly
+  subjects.forEach(s => {
+    // pre-render containers if user opens
+    const el = document.getElementById(s);
+    if(el && el.classList.contains('active')) renderSubjectPage(s);
+  });
+});
+</script>
+</body>
+</html>
